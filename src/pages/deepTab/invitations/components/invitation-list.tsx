@@ -57,7 +57,8 @@ const InvitationList: React.FC<IInvitationListProps> = ({
     },
     {
       title: '操作',
-      width: 120,
+      width: 280,
+      fixed: 'right',
       render: (_, record) => (
         <Permission code="deeptab.invitations.edit">
           <Button type="link" onClick={() => onEdit(record)}>

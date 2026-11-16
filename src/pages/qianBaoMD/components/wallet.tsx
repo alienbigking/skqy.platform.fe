@@ -218,7 +218,8 @@ const Wallet: React.FC = () => {
     {
       title: '操作',
       key: 'action',
-      width: 270,
+      width: 280,
+      fixed: 'right',
       render: (_: unknown, record: IWalletRecord) => (
         <Space>
           <Button

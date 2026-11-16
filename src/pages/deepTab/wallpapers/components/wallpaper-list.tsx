@@ -79,7 +79,8 @@ const WallpaperList: React.FC<IWallpaperListProps> = ({
     },
     {
       title: '操作',
-      width: 220,
+      width: 280,
+      fixed: 'right',
       render: (_, record) => (
         <Space>
           <Button type="link" onClick={() => onView(record)}>

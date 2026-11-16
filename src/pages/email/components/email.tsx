@@ -116,8 +116,8 @@ const Email: React.FC<Props> = () => {
     {
       title: '操作',
       key: 'action',
+      width: 280,
       fixed: 'right',
-      width: 180,
       render: (_, record) => (
         <div className={cn(styles.tableActions)}>
           <Button type="text" className={cn(['gGeneralTextButton'])} onClick={() => onDetail(record)}>

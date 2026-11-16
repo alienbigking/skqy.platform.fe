@@ -61,7 +61,8 @@ const FeedbackList: React.FC<IFeedbackListProps> = ({
     },
     {
       title: '操作',
-      width: 140,
+      width: 280,
+      fixed: 'right',
       render: (_, record) => (
         <div className={cn(styles.tableActions)}>
           <Button type="link" onClick={() => onOpenDetail(record)}>

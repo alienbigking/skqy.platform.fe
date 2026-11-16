@@ -102,7 +102,7 @@ const Role: React.FC<Props> = (props) => {
     {
       title: '操作',
       key: 'action',
-      width: 250,
+      width: 280,
       fixed: 'right',
       render: (value) => (
         <div className={cn(styles.tableActions)}>

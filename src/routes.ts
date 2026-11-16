@@ -73,6 +73,13 @@ export const routes = [
         wrappers: ['@/wrappers/auth']
       },
       {
+        name: '骨科云管理',
+        path: '/orthoCloud',
+        component: '@/pages/orthoCloud/components/orthoCloud',
+        customClass: 'orthoCloud',
+        wrappers: ['@/wrappers/auth']
+      },
+      {
         path: '/deepTab',
         redirect: '/deepTab/feedback',
         wrappers: ['@/wrappers/auth']

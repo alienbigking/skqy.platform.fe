@@ -76,7 +76,7 @@ const Permission: React.FC<Props> = (props) => {
     {
       title: '操作',
       key: 'action',
-      width: 180,
+      width: 280,
       fixed: 'right',
       render: (value) => (
         <div className={cn(styles.tableActions)}>

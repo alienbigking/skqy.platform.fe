@@ -110,8 +110,8 @@ const OAuthClient: React.FC = () => {
     {
       title: '操作',
       key: 'action',
+      width: 280,
       fixed: 'right',
-      width: 180,
       render: (_, record) => (
         <div className={cn(styles.tableActions)}>
           <Permission code="oauth.list.edit">

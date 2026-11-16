@@ -126,8 +126,8 @@ const User: React.FC<Props> = (props) => {
     {
       title: '操作',
       key: 'action',
+      width: 280,
       fixed: 'right',
-      width: 250,
       render: (_, value) => (
         <div className={cn(styles.tableActions)}>
           <Permission code="user.list.role.assign">
