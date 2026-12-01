@@ -25,8 +25,8 @@ interface EntryItem {
 
 const moduleEntries: EntryItem[] = [
   {
-    title: '首页配置',
-    description: '管理 Discount Expert App 首页展示内容',
+    title: '优惠达人首页配置',
+    description: '管理优惠达人 App 首页展示内容',
     path: '/discountExpert/home',
     icon: <AppstoreOutlined />,
     color: '#33A596'
@@ -83,7 +83,7 @@ const moduleEntries: EntryItem[] = [
 ]
 
 const highlights = [
-  '面向 Discount Expert 的业务后台',
+  '面向优惠达人的业务后台',
   '首页、商品、分类、配置统一管理',
   '后续可继续扩展运营和内容能力'
 ]
@@ -99,7 +99,7 @@ const Workbench: React.FC = () => {
               欢迎回到管理控制台
             </Typography.Title>
             <Typography.Paragraph className={cn(styles.subtitle)}>
-              这里是当前项目的后台入口，优先承载 Discount Expert 的应用配置、
+              这里是当前项目的后台入口，优先承载优惠达人的应用配置、
               商品管理和基础权限能力。
             </Typography.Paragraph>
             <Space wrap className={cn(styles.highlights)}>
@@ -118,7 +118,10 @@ const Workbench: React.FC = () => {
             >
               进入首页配置
             </Button>
-            <Button size="large" onClick={() => history.push('/productManagement')}>
+            <Button
+              size="large"
+              onClick={() => history.push('/productManagement')}
+            >
               管理商品
             </Button>
           </div>

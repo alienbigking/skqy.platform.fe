@@ -1,4 +1,4 @@
-import type { IAdminUserLite } from '@/pages/deepTab/feedback/types/feedback'
+import type { IAdminUserLite } from '@/pages/apps/deepTab/feedback/types/feedback'
 
 export interface ISyncRecord {
   id: string

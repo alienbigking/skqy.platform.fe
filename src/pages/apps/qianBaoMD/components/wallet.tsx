@@ -20,8 +20,7 @@ import {
   ReloadOutlined,
   SafetyCertificateOutlined
 } from '@ant-design/icons'
-import { HeaderWrapper } from '@/components/headerWrapper'
-import { ContentWrapper } from '@/components/contentWrapper'
+import { ManagementListPage } from '@/components/managementListPage'
 import service from '../services/wallet'
 import type { Entity, IWalletRecord } from '../types/wallet'
 import styles from './wallet.less'
@@ -245,161 +244,169 @@ const Wallet: React.FC = () => {
     }
   ]
   return (
-    <div className={styles.wallet}>
-      <HeaderWrapper
-        title="钱包慢点 · 内容治理"
-        form={filterForm}
-        onSearchCallback={() => {
+    <ManagementListPage
+      title="钱包慢点 · 内容治理"
+      filters={{
+        form: filterForm,
+        onSearchCallback: () => {
           setPage(1)
           setRevision((v) => v + 1)
-        }}
-        onResetCallback={() => {
+        },
+        onResetCallback: () => {
           filterForm.resetFields()
           setPage(1)
           setRevision((v) => v + 1)
-        }}
-      >
-        <Col span={8}>
-          <Form.Item name="keyword" label="关键词">
-            <Input placeholder="商品 / 内容 / 举报原因" allowClear />
-          </Form.Item>
-        </Col>
-        <Col span={6}>
-          <Form.Item name="status" label="状态">
-            <Select
-              options={statuses.map((value) => ({
-                value,
-                label: labels[value]
-              }))}
-              allowClear
-            />
-          </Form.Item>
-        </Col>
-      </HeaderWrapper>
-      <ContentWrapper>
-        <div className={styles.content}>
-          <div className={styles.toolbar}>
-            <Tabs
-              activeKey={entity}
-              onChange={(key) => {
-                filterForm.resetFields()
-                setEntity(key as Entity)
-                setPage(1)
-                setCurrent(null)
-                setHandleOpen(false)
-              }}
-              items={[
-                { key: 'applications', label: '申请审核' },
-                { key: 'comments', label: '评论审核' },
-                { key: 'reports', label: '举报处理' }
-              ]}
-            />
-            <Button icon={<ReloadOutlined />} onClick={load}>
-              刷新
-            </Button>
-          </div>
-          <Table<IWalletRecord>
-            rowKey="id"
-            columns={columns}
-            dataSource={rows}
-            loading={loading}
-            scroll={{ x: 1000 }}
-            pagination={{
-              current: page,
-              pageSize,
-              total,
-              showSizeChanger: true,
-              onChange: (next, size) => {
-                setPage(next)
-                setPageSize(size)
-              }
-            }}
-          />
-        </div>
-      </ContentWrapper>
-      <Drawer
-        width={640}
-        title="内容详情"
-        open={!!current && !handleOpen}
-        onClose={() => setCurrent(null)}
-      >
-        <Descriptions column={1} bordered>
-          <Descriptions.Item label="内容 ID">{current?.id}</Descriptions.Item>
-          <Descriptions.Item label="用户">
-            {current?.nickname} ({current?.userId})
-          </Descriptions.Item>
-          <Descriptions.Item label="商品">
-            {current?.productName || current?.application?.productName}
-          </Descriptions.Item>
-          <Descriptions.Item label="内容">
-            {current?.reason ||
-              current?.content ||
-              current?.application?.reason}
-          </Descriptions.Item>
-          <Descriptions.Item label="被举报评论">
-            {current?.comment?.content || '-'}
-          </Descriptions.Item>
-          <Descriptions.Item label="替代品">
-            {current?.alternativeNote || current?.alternative || '-'}
-          </Descriptions.Item>
-          <Descriptions.Item label="审批结论">
-            {approvalLabels[current?.approvalStatus || ''] || '-'}
-          </Descriptions.Item>
-          <Descriptions.Item label="购买决定">
-            {purchaseLabels[current?.purchaseDecision || ''] || '-'}
-          </Descriptions.Item>
-          <Descriptions.Item label="处理备注">
-            {current?.adminRemark || '-'}
-          </Descriptions.Item>
-        </Descriptions>
-        <Image.PreviewGroup>
-          {(current?.images || current?.application?.images || []).map(
-            (url) => (
-              <Image key={url} width={160} src={service.imageUrl(url)} />
-            )
-          )}
-        </Image.PreviewGroup>
-        <Button
-          className={styles.handleButton}
-          type="primary"
-          onClick={() => current && openHandle(current)}
-        >
-          处理此内容
+        },
+        children: (
+          <>
+            <Col span={8}>
+              <Form.Item name="keyword" label="关键词">
+                <Input placeholder="商品 / 内容 / 举报原因" allowClear />
+              </Form.Item>
+            </Col>
+            <Col span={6}>
+              <Form.Item name="status" label="状态">
+                <Select
+                  options={statuses.map((value) => ({
+                    value,
+                    label: labels[value]
+                  }))}
+                  allowClear
+                />
+              </Form.Item>
+            </Col>
+          </>
+        )
+      }}
+      toolbar={
+        <Tabs
+          activeKey={entity}
+          onChange={(key) => {
+            filterForm.resetFields()
+            setEntity(key as Entity)
+            setPage(1)
+            setCurrent(null)
+            setHandleOpen(false)
+          }}
+          items={[
+            { key: 'applications', label: '申请审核' },
+            { key: 'comments', label: '评论审核' },
+            { key: 'reports', label: '举报处理' }
+          ]}
+        />
+      }
+      actions={
+        <Button icon={<ReloadOutlined />} onClick={load}>
+          刷新
         </Button>
-      </Drawer>
-      <Modal
-        title={entity === 'reports' ? '处理举报' : '审核内容'}
-        open={handleOpen}
-        confirmLoading={saving}
-        onOk={submit}
-        onCancel={() => {
-          setHandleOpen(false)
-          setCurrent(null)
+      }
+      overlays={
+        <>
+          <Drawer
+            width={640}
+            title="内容详情"
+            open={!!current && !handleOpen}
+            onClose={() => setCurrent(null)}
+          >
+            <Descriptions column={1} bordered>
+              <Descriptions.Item label="内容 ID">
+                {current?.id}
+              </Descriptions.Item>
+              <Descriptions.Item label="用户">
+                {current?.nickname} ({current?.userId})
+              </Descriptions.Item>
+              <Descriptions.Item label="商品">
+                {current?.productName || current?.application?.productName}
+              </Descriptions.Item>
+              <Descriptions.Item label="内容">
+                {current?.reason ||
+                  current?.content ||
+                  current?.application?.reason}
+              </Descriptions.Item>
+              <Descriptions.Item label="被举报评论">
+                {current?.comment?.content || '-'}
+              </Descriptions.Item>
+              <Descriptions.Item label="替代品">
+                {current?.alternativeNote || current?.alternative || '-'}
+              </Descriptions.Item>
+              <Descriptions.Item label="审批结论">
+                {approvalLabels[current?.approvalStatus || ''] || '-'}
+              </Descriptions.Item>
+              <Descriptions.Item label="购买决定">
+                {purchaseLabels[current?.purchaseDecision || ''] || '-'}
+              </Descriptions.Item>
+              <Descriptions.Item label="处理备注">
+                {current?.adminRemark || '-'}
+              </Descriptions.Item>
+            </Descriptions>
+            <Image.PreviewGroup>
+              {(current?.images || current?.application?.images || []).map(
+                (url) => (
+                  <Image key={url} width={160} src={service.imageUrl(url)} />
+                )
+              )}
+            </Image.PreviewGroup>
+            <Button
+              className={styles.handleButton}
+              type="primary"
+              onClick={() => current && openHandle(current)}
+            >
+              处理此内容
+            </Button>
+          </Drawer>
+          <Modal
+            title={entity === 'reports' ? '处理举报' : '审核内容'}
+            open={handleOpen}
+            confirmLoading={saving}
+            onOk={submit}
+            onCancel={() => {
+              setHandleOpen(false)
+              setCurrent(null)
+            }}
+          >
+            <Form form={handleForm} layout="vertical">
+              <Form.Item
+                name="status"
+                label="处理结果"
+                rules={[{ required: true }]}
+              >
+                <Select
+                  options={(entity === 'reports'
+                    ? ['resolved', 'dismissed']
+                    : ['visible', 'hidden']
+                  ).map((value) => ({ value, label: labels[value] }))}
+                />
+              </Form.Item>
+              <Form.Item
+                name="remark"
+                label="处理备注"
+                rules={[{ required: true, whitespace: true, max: 500 }]}
+              >
+                <Input.TextArea rows={4} maxLength={500} showCount />
+              </Form.Item>
+            </Form>
+          </Modal>
+        </>
+      }
+    >
+      <Table<IWalletRecord>
+        rowKey="id"
+        columns={columns}
+        dataSource={rows}
+        loading={loading}
+        scroll={{ x: 1000 }}
+        pagination={{
+          current: page,
+          pageSize,
+          total,
+          showSizeChanger: true,
+          onChange: (next, size) => {
+            setPage(next)
+            setPageSize(size)
+          }
         }}
-      >
-        <Form form={handleForm} layout="vertical">
-          <Form.Item
-            name="status"
-            label="处理结果"
-            rules={[{ required: true }]}
-          >
-            <Select
-              options={(entity === 'reports'
-                ? ['resolved', 'dismissed']
-                : ['visible', 'hidden']
-              ).map((value) => ({ value, label: labels[value] }))}
-            />
-          </Form.Item>
-          <Form.Item
-            name="remark"
-            label="处理备注"
-            rules={[{ required: true, whitespace: true, max: 500 }]}
-          >
-            <Input.TextArea rows={4} maxLength={500} showCount />
-          </Form.Item>
-        </Form>
-      </Modal>
-    </div>
+      />
+    </ManagementListPage>
   )
 }
 export default Wallet

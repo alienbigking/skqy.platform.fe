@@ -6,7 +6,7 @@ export const routes = [
       {
         name: '钱包慢点内容治理',
         path: '/qianBaoMD',
-        component: '@/pages/qianBaoMD/components/wallet',
+        component: '@/pages/apps/qianBaoMD/components/wallet',
         wrappers: ['@/wrappers/auth']
       },
       {
@@ -66,17 +66,36 @@ export const routes = [
         wrappers: ['@/wrappers/auth']
       },
       {
-        name: 'Discount Expert 首页配置',
+        name: '优惠达人',
         path: '/discountExpert/home',
-        component: '@/pages/discountExpert/home/components/home',
+        component: '@/pages/apps/discountExpert/home/components/home',
         customClass: 'discountExpertHome',
         wrappers: ['@/wrappers/auth']
       },
       {
         name: '骨科云管理',
         path: '/orthoCloud',
-        component: '@/pages/orthoCloud/components/orthoCloud',
+        component: '@/pages/apps/orthoCloud/components/orthoCloud',
         customClass: 'orthoCloud',
+        wrappers: ['@/wrappers/auth']
+      },
+      {
+        path: '/officialWebsite',
+        redirect: '/officialWebsite/content',
+        wrappers: ['@/wrappers/auth']
+      },
+      {
+        name: '文章与展示',
+        path: '/officialWebsite/content',
+        component: '@/pages/apps/officialWebsite/components/content',
+        customClass: 'officialWebsiteContent',
+        wrappers: ['@/wrappers/auth']
+      },
+      {
+        name: '留言与订阅',
+        path: '/officialWebsite/inbox',
+        component: '@/pages/apps/officialWebsite/components/inbox',
+        customClass: 'officialWebsiteInbox',
         wrappers: ['@/wrappers/auth']
       },
       {
@@ -87,42 +106,43 @@ export const routes = [
       {
         name: 'DeepTab 反馈管理',
         path: '/deepTab/feedback',
-        component: '@/pages/deepTab/feedback/components/feedback',
+        component: '@/pages/apps/deepTab/feedback/components/feedback',
         customClass: 'deepTabFeedback',
         wrappers: ['@/wrappers/auth']
       },
       {
         name: 'DeepTab 邀请管理',
         path: '/deepTab/invitations',
-        component: '@/pages/deepTab/invitations/components/invitations',
+        component: '@/pages/apps/deepTab/invitations/components/invitations',
         customClass: 'deepTabInvitations',
         wrappers: ['@/wrappers/auth']
       },
       {
         name: 'DeepTab 壁纸管理',
         path: '/deepTab/wallpapers',
-        component: '@/pages/deepTab/wallpapers/components/wallpapers',
+        component: '@/pages/apps/deepTab/wallpapers/components/wallpapers',
         customClass: 'deepTabWallpapers',
         wrappers: ['@/wrappers/auth']
       },
       {
         name: 'DeepTab 通知管理',
         path: '/deepTab/notifications',
-        component: '@/pages/deepTab/notifications/components/notifications',
+        component:
+          '@/pages/apps/deepTab/notifications/components/notifications',
         customClass: 'deepTabNotifications',
         wrappers: ['@/wrappers/auth']
       },
       {
         name: 'DeepTab 宠物语录管理',
         path: '/deepTab/pet-messages',
-        component: '@/pages/deepTab/petMessages/components/petMessages',
+        component: '@/pages/apps/deepTab/petMessages/components/petMessages',
         customClass: 'deepTabPetMessages',
         wrappers: ['@/wrappers/auth']
       },
       {
         name: 'DeepTab 同步管理',
         path: '/deepTab/sync',
-        component: '@/pages/deepTab/sync/components/sync',
+        component: '@/pages/apps/deepTab/sync/components/sync',
         customClass: 'deepTabSync',
         wrappers: ['@/wrappers/auth']
       }

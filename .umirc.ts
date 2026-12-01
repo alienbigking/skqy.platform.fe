@@ -8,6 +8,7 @@ const productionGzipExtensions =
 export default defineConfig({
   // base: process.env.NODE_ENV === 'production' ? '/html/lxpjEcgTest' : '',
   hash: true,
+  favicons: ['./sky-origin-logo-icon.png'],
   publicPath: process.env.NODE_ENV === 'production' ? './' : '/',
   history: { type: 'hash' },
   proxy: {

@@ -27,24 +27,39 @@ src/
 ├── config/                # 环境和运行配置
 ├── utils/                 # 请求、格式化、存储、工具方法
 ├── components/           # 通用业务组件
-├── pages/                # 业务页面
-│   ├── <module>/         # 单个业务模块
-│   │   ├── components/   # 视图组件
-│   │   ├── services/     # 接口调用与业务请求封装
-│   │   ├── stores/       # 页面状态管理
-│   │   └── types/        # 类型定义
-│   └── login/            # 登录模块
+├── pages/
+│   ├── common/           # 平台布局与公共页面
+│   ├── login/            # 平台登录
+│   ├── menu/             # 平台菜单管理
+│   ├── <systemModule>/   # 用户、角色、权限、文件、邮件等平台通用模块
+│   └── apps/            # 子应用，目录名称与后端 apps 对齐
+│       ├── officialWebsite/
+│       ├── orthoCloud/
+│       ├── qianBaoMD/
+│       ├── deepTab/
+│       └── discountExpert/
+│           └── home/    # 应用内的具体功能模块
+│               ├── components/
+│               ├── services/
+│               ├── stores/
+│               └── types/
 └── routes.ts              # 路由声明
 ```
 
 ## 模块层级规范
-- 顶层是“应用能力”，例如登录、权限、首页壳子、通用布局。
-- 中层是“业务域模块”，例如 `user`、`role`、`permission`、`file`、`menu`、`appConfig`。
-- 底层是“页面子模块”，每个业务域内再拆成列表、新增、编辑、详情等组件。
-- 新功能优先沿用现有模块的目录结构，不要把接口请求写进组件。
+- `src/pages/` 的直属目录只用于平台通用模块，另保留 `apps/` 作为子应用入口。登录、通用布局、工作台、用户、角色、权限、菜单和文件管理等放在平台层。
+- 每个子应用必须有独立的 `src/pages/apps/<appName>/`，命名与后端 `public/application/apps/<appName>/` 对齐。应用专属的页面、服务、状态和类型都放在自己的目录内。
+- 子应用有多个功能模块时，按职责建立 `src/pages/apps/<appName>/<module>/`，例如 `deepTab/feedback`。模块内部再按视图、服务、状态和类型分层。
+- 后续在其他前端项目开发多应用功能时，也从一开始按这个规则组织：系统通用页面直接放在 `pages/` 下，业务应用在 `pages/apps/<appName>/` 下各自独立。应用专属代码不放入系统通用模块。
 
 ## 代码规范
-- 页面按 `pages/<module>/{components,services,stores,types}` 分层。
+
+- **空行与分组**：代码按职责分段，导入、常量和函数之间保留适当的单个空行。函数内在校验、业务处理和返回等步骤之间按需留白。
+- **关键函数注释**：在接口处理函数、页面提交、数据加载等关键函数定义前说明其用途及关键行为。注释应随实现更新，避免逐行复述代码。
+- **格式化**：提交前按仓库已有的配置和命令格式化新增、修改的文件，并检查差异。
+- **函数之间的空行**：同一层级的相邻函数、类方法和对象方法之间必须保留一个空行。函数的用途注释紧贴定义，空行放在上一函数与该注释之间。
+- **函数内部的空行**：按职责组织语句。同一阶段的相关语句放在一起，参数校验、条件构造、查询或写入、结果组装与返回等不同阶段之间留一个空行。避免每条语句都分隔，也避免把多个阶段挤在同一段。
+- 平台页面按 `src/pages/<systemModule>/{components,services,stores,types}` 分层，应用页面在自己的 `src/pages/apps/<appName>/` 内采用相同分层。
 - 所有接口调用必须放在 `services` 层，不要直接写在组件里。
 - 组件只负责展示和交互，数据获取和提交交给 service/store。
 - 请求统一通过 `src/utils/http.ts`，自动携带 `token`。
@@ -87,11 +102,13 @@ src/
 - `pages/appConfig/`
   - `components/`：应用配置表格、编辑、新增
   - `services/`：配置列表与维护
-- `pages/discountExpert/`
+- `pages/apps/discountExpert/`
   - `home/components/`：入口列表、编辑、新增
   - `home/services/`：入口配置查询与维护
   - `home/stores/`：首页配置状态
   - `home/types/`：入口与平台配置类型
+- `pages/apps/deepTab/`：按反馈、邀请、通知等功能拆分模块。
+- `pages/apps/officialWebsite/`、`pages/apps/orthoCloud/`、`pages/apps/qianBaoMD/`：分别维护对应应用的后台页面、接口、状态和类型。
 
 ## 建议保留
 - 登录页
@@ -124,6 +141,9 @@ src/
 
 ## 管理系统新模块接入规范
 - 每次新增管理系统功能模块，必须同时添加 `src/routes.ts` 页面路由、后端菜单初始化记录及权限初始化记录，保证模块能够在侧边栏展示并能按权限操作。
+- `src/routes.ts` 中子应用的组件路径从 `@/pages/apps/<appName>/` 引用。页面访问路径由路由配置声明，迁移源码目录时沿用已有 URL，确保后端菜单能继续匹配。
+- 新菜单对应的管理列表页必须复用 `@/components/managementListPage` 的 `ManagementListPage`，以钱包慢点的内容治理页为参考。统一使用全宽纵向外壳，标题与可选筛选区在上方，工具栏和表格在同一白色内容区。
+- 标签或列表标题放在工具栏左侧，刷新、新增等页面操作放在右侧，新增与编辑弹窗通过 `overlays` 提供。宽表格用 Ant Design Table 的 `scroll.x` 在内容区内滚动。验收新菜单页面时检查展开和收起侧栏两种状态，确保标题和表格对齐、内容不超出页面。
 - 页面上的新增、编辑、删除、分配等按钮应通过 `Permission` 组件使用对应权限 code；code 必须与 `unbounded.social.be/scripts/init-permissions.js` 保持一致。
 - 侧边栏菜单来自后端数据库，不应在前端写死模块显示逻辑；菜单项的 `url` 必须匹配前端页面路由。
 - 菜单配置列表应保持“分页 + 树状结构”：分页只分页顶层菜单，子菜单完整挂在当前页顶层菜单下。
