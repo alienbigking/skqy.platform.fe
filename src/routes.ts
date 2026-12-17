@@ -140,6 +140,13 @@ export const routes = [
         wrappers: ['@/wrappers/auth']
       },
       {
+        name: 'DeepTab 推荐网址管理',
+        path: '/deepTab/recommended-sites',
+        component: '@/pages/apps/deepTab/recommendedSites/components/recommendedSites',
+        customClass: 'deepTabRecommendedSites',
+        wrappers: ['@/wrappers/auth']
+      },
+      {
         name: 'DeepTab 同步管理',
         path: '/deepTab/sync',
         component: '@/pages/apps/deepTab/sync/components/sync',
